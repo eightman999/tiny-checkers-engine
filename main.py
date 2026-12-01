@@ -53,6 +53,7 @@ def caps(b,sd):
    if not fd and len(pa)>1:o.append((pa,list(b),cv))
   dfs(s,p,(s,),0)
  return o
+# Generate legal moves (forced captures first, else quiet moves), sorted by capture/promotion value.
 def gen(b,sd):
  c=caps(b,sd)
  if c:c.sort(key=lambda m:-m[2]);return c,True
@@ -67,6 +68,7 @@ def gen(b,sd):
     o.append(((s,t),n,40 if n[t]!=p else 0))
  o.sort(key=lambda m:-m[2]);return o,False
 ND=[0];BD=[9000];AB=[False];TT={}
+# Alpha-beta search with transposition table, node-budget abort, and forced-capture extension past depth 0.
 def sr(b,sd,dp,al,be,nc):
  ND[0]+=1
  if ND[0]>BD[0]:AB[0]=True;return 0
@@ -95,6 +97,7 @@ def sr(b,sd,dp,al,be,nc):
  if k and not AB[0]:
   TT[k]=(dp,bs,2 if bs<=a0 else 1 if bs>=be else 0,bm)
  return bs
+# Choose the best move via iterative deepening under a fixed node budget and return it as a coordinate string.
 def choose(b,sd,nc):
  mv,ic=gen(b,sd)
  if len(mv)==1:return "".join(NM[s] for s in mv[0][0])
