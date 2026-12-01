@@ -1,3 +1,9 @@
+# Tiny checkers engine for the make.fun competition.
+# Plays games over HTTP against the env at MAKEFUN_ENV_URL.
+# Search is alpha-beta with a transposition table and iterative
+# deepening under a fixed node budget (never a clock), so replays
+# are deterministic. Captures are forced and are searched past
+# the depth limit. The whole engine is this one file.
 import json,os,urllib.request as U
 E=os.environ["MAKEFUN_ENV_URL"]
 def post(p,b):
