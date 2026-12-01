@@ -4,6 +4,7 @@
 # deepening under a fixed node budget (never a clock), so replays
 # are deterministic. Captures are forced and are searched past
 # the depth limit. The whole engine is this one file.
+# Budget: 7,500 nodes per move; king value 290 against a man at 100.
 import json,os,urllib.request as U
 E=os.environ["MAKEFUN_ENV_URL"]
 def post(p,b):
